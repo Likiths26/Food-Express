@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Forgot Password</title>
+
+<style>
+body {
+	margin: 0;
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #f2f2f2;
+	font-family: Arial, sans-serif;
+	background: linear-gradient(135deg, #ff6f3c, #ff9a3c);
+}
+
+.card {
+	width: 360px;
+	background: #fff;
+	padding: 30px;
+	border-radius: 8px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+	text-align: center;
+	margin-bottom: 10px;
+	color: #333;
+}
+
+.subtitle {
+	text-align: center;
+	font-size: 13px;
+	color: #777;
+	margin-bottom: 25px;
+}
+
+label {
+	font-size: 14px;
+	color: #555;
+}
+
+input {
+	width: 100%;
+	padding: 10px;
+	margin-top: 6px;
+	margin-bottom: 18px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 14px;
+}
+
+input:focus {
+	outline: none;
+	border-color: #6a5acd;
+}
+
+button {
+	width: 100%;
+	padding: 10px;
+	background: #e85f30;
+	color: #fff;
+	border: none;
+	border-radius: 4px;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.footer-text {
+	text-align: center;
+	margin-top: 15px;
+	font-size: 13px;
+	color: #666;
+}
+
+.footer-text a {
+	color: #6a5acd;
+	text-decoration: none;
+}
+</style>
+<script type="text/javascript">
+
+function validatePasswords() {
+
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm_password").value;
+    const error = document.getElementById("error");
+
+    if (confirm.length === 0) {
+        error.style.display = "none";
+        return false;
+    }
+
+    if (password !== confirm) {
+        error.style.display = "block";
+        error.style.color = "red";
+        error.textContent = "Passwords do not match";
+        return false;
+    }
+
+    error.style.display = "block";
+    error.style.color = "green";
+    error.textContent = "Passwords match";
+
+    return true;
+}
+
+
+</script>
+</head>
+
+<body>
+
+	<div class="card">
+		<h2>Reset Password</h2>
+		<div th:if="${error}" style="color: red; margin-bottom: 10px;">
+			<span th:text="${error}"></span>
+		</div>
+
+		<div id="error" style="color: red; display: none;"></div>
+
+		<form action="forgetpassword" method="post"
+			onsubmit="return validatePasswords();">
+			<label>Email</label> <input type="email" name="email"
+				placeholder="Enter your email"> <label>New Password</label>
+			<input type="password" id="password" name="password"
+				placeholder="Enter new password"> <label>Confirm
+				Password</label> <input type="password" id="confirm_password"
+				name="confirm_password" placeholder="Re-enter new password" required
+				oninput="validatePasswords()">
+
+
+
+			<button type="submit">Update Password</button>
+		</form>
+
+		<div class="footer-text">
+			Remembered your password? <a href="login.html">Login</a>
+		</div>
+	</div>
+
+</body>
+</html>

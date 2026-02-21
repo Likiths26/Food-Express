@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Address</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #cc4903;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #7e7d7d;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #fc8019;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #e96f0b;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #555;
+        }
+        .City{
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Delivery Address</h2>
+<div>
+    <form action="/addressinfo" method="post">
+        
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phoneNumber" placeholder="Enter phone number" required>
+        </div>
+
+        <div class="form-group">
+            <label>House / Flat / Building</label>
+            <input type="text" name="building" placeholder="House no, building name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Street / Area</label>
+            <textarea name="address" placeholder="Street name, area" required></textarea>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" placeholder="City" required class="City">
+            </div>
+
+            <div class="form-group">
+                <label>Pincode</label>
+                <input type="text" name="pincode" placeholder="Pincode" required class="City">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Landmark (Optional)</label>
+            <input type="text" name="landmark" placeholder="Nearby landmark">
+        </div>
+        
+        
+		
+		<!-- <input type="hidden" name="email" th:value="${session.Logedemail}"> -->
+        <button type="submit" class="btn">Save Address</button>
+    </form>
+
+    <!-- <a href="payment.html" class="back-link">← Back to Payment</a> -->
+</div>
+
+</body>
+</html>

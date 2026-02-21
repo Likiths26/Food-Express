@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Food Express - Home</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', sans-serif;
+	background: #f2f4f8;
+	margin: 0;
+}
+
+/* ================= NAVBAR ================= */
+
+/* ================= BANNER ================= */
+.banner {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    position: relative;
+    display: block;
+}
+
+.banner img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
+	transition: opacity 1s ease-in-out;
+}
+
+.banner img.active {
+	opacity: 1;
+}
+
+/* ================= RESTAURANTS ================= */
+.restaurant-container {
+	width: 92%;
+	margin: 40px auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 30px;
+}
+
+.restaurant-card {
+	background: white;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+	transition: 0.3s ease;
+}
+
+.restaurant-card:hover {
+	transform: translateY(-6px);
+}
+
+.restaurant-image {
+	width: 100%;
+	height: 180px;
+	background: #ddd;
+}
+
+.restaurant-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.restaurant-content {
+	padding: 18px;
+}
+
+.restaurant-content h3 {
+	font-size: 20px;
+	margin-bottom: 6px;
+}
+
+.cuisine {
+	color: #555;
+	font-size: 14px;
+}
+
+.address {
+	color: #777;
+	font-size: 14px;
+	margin: 5px 0 12px;
+}
+
+.info-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 15px;
+	font-size: 14px;
+}
+
+.rating {
+	color: #f4b400;
+	font-weight: 600;
+}
+
+.time {
+	color: #444;
+}
+
+.view-btn {
+	display: block;
+	text-align: center;
+	padding: 10px;
+	background: #ff6b35;
+	color: white;
+	text-decoration: none;
+	border-radius: 8px;
+	transition: 0.3s;
+}
+
+.view-btn:hover {
+	background: #e85d2f;
+}
+
+.show-more {
+	display: block;
+	margin: 30px auto;
+	padding: 10px 25px;
+	background: #ff6b35;
+	border: none;
+	color: white;
+	cursor: pointer;
+	border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+	<!-- ================= NAVBAR ================= -->
+	
+    <div th:replace="/navigation :: mainNavbar"></div>
+
+	
+
+	<!-- <div class="navbar">
+    <div class="logo">🍔 FoodExpress</div>
+
+    <div class="nav-links">
+        <a href="/restaurants" class="nav-item">Restaurants</a>
+        <a href="/cart" class="nav-item">Cart</a>
+
+        If NOT logged in
+        <div class="profile" th:if="${!isLoggedIn}">
+            <a th:href="@{/userlogin}" class="nav-item">Login</a>
+        </div>
+
+        If logged in
+        <div class="profile" th:if="${isLoggedIn}">
+            <span class="nav-item profile-name" onclick="toggleDropdown()"
+                  th:text="${userName}"></span>
+
+            <div class="dropdown" id="profileDropdown">
+                <a th:href="@{/profile}">Profile</a>
+                <a th:href="@{/logout}">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+ -->
+
+
+
+	<!-- ================= BANNER ================= -->
+
+	<div class="banner">
+		<img th:src="@{/banner1.png}" class="slide active">
+		<img th:src="@{/banner2.png}" class="slide">
+		<img th:src="@{/banner3.png}" class="slide">
+
+	</div>
+
+	<!-- ================= RESTAURANTS ================= -->
+
+	<div class="restaurant-container" id="restaurantContainer">
+
+		<div th:each="restaurant : ${restaurants}" class="restaurant-card">
+
+			<!-- Image -->
+			<div class="restaurant-image">
+				<img th:src="@{${restaurant.imageUrl}}" alt="Restaurant Image">
+			</div>
+
+			<!-- Content -->
+			<div class="restaurant-content">
+				<h3 th:text="${restaurant.name}"></h3>
+				<p class="cuisine" th:text="${restaurant.cuisine}"></p>
+				<p class="address" th:text="${restaurant.address}"></p>
+
+				<div class="info-row">
+					<span class="rating"> ⭐ <span th:text="${restaurant.rating}"></span>
+					</span> <span class="time" th:text="${restaurant.deliveryTime}"></span>
+				</div>
+
+				<a th:href="@{/menu/{id}(id=${restaurant.restaurantId})}"
+					class="view-btn">View Menu</a>
+			</div>
+
+		</div>
+
+	</div>
+
+	<button class="show-more" id="showMoreBtn">Show More</button>
+
+	<script>
+
+/* ====== Auto Banner Slider ====== */
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+slides[0].classList.add("active");
+
+setInterval(() => {
+    slides[current].classList.remove("active");
+
+    current = (current + 1) % slides.length;
+
+    slides[current].classList.add("active");
+}, 3000);
+
+
+
+/* ====== Load More Restaurants ====== */
+let offset = 5;
+
+document.getElementById("showMoreBtn").addEventListener("click", function() {
+
+    fetch("/restaurants/load-more?offset=" + offset)
+        .then(res => res.json())
+        .then(data => {
+
+            if(data.length === 0){
+                document.getElementById("showMoreBtn").style.display="none";
+                return;
+            }
+
+            let container = document.getElementById("restaurantContainer");
+
+            data.forEach(r => {
+
+                let card = document.createElement("div");
+                card.className = "restaurant-card";
+
+                card.innerHTML = `
+                    <div class="restaurant-image">
+                        <img src="${r.imageUrl}" alt="Restaurant Image">
+                    </div>
+
+                    <div class="restaurant-content">
+                        <h3>${r.name}</h3>
+                        <p class="cuisine">${r.cuisine}</p>
+                        <p class="address">${r.address}</p>
+
+                        <div class="info-row">
+                            <span class="rating">
+                                ⭐ ${r.rating}
+                            </span>
+                            <span class="time">
+                                ${r.deliveryTime}
+                            </span>
+                        </div>
+
+                        <a href="/menu/${r.restaurantId}" class="view-btn">
+                            View Menu
+                        </a>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+
+            offset += data.length;
+            container.lastElementChild.scrollIntoView({ behavior: "smooth" });
+
+        });
+});
+
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close dropdown when clicking outside
+window.onclick = function(event) {
+    if (!event.target.closest('.profile')) {
+        const dropdown = document.getElementById("profileDropdown");
+        if (dropdown) dropdown.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

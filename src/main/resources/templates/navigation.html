@@ -1,0 +1,126 @@
+<div th:fragment="mainNavbar">
+<style>
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    background: #ff6b35;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Underline animation */
+.nav-item:hover {
+    text-decoration: none;
+}
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: white;
+    transition: 0.3s ease;
+}
+
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+
+
+
+/* Profile dropdown */
+.profile {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background: white;
+    color: black;
+    width: 140px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+
+</style>
+
+	<div class="navbar">
+    <div class="logo">🍔 FoodExpress</div>
+
+    <div class="nav-links">
+    	<a href="/home" class="nav-item">Home</a>
+        <a href="/restaurants" class="nav-item">Restaurants</a>
+        <a href="/cart" class="nav-item">Cart</a>
+
+        <!-- If NOT logged in -->
+        <div class="profile" th:if="${!isLoggedIn}">
+            <a th:href="@{/userlogin}" class="nav-item">Login</a>
+        </div>
+
+        <!-- If logged in -->
+        <div class="profile" th:if="${isLoggedIn}">
+            <span class="nav-item profile-name" onclick="toggleDropdown()"
+                  th:text="${userName}"></span>
+
+            <div class="dropdown" id="profileDropdown">
+                <a th:href="@{/profile}">Profile</a>
+                <a th:href="@{/logout}">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleDropdown() {
+    const dropdown = document.getElementById("profileDropdown");
+    dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close dropdown when clicking outside
+window.onclick = function(event) {
+    if (!event.target.closest('.profile')) {
+        const dropdown = document.getElementById("profileDropdown");
+        if (dropdown) dropdown.style.display = "none";
+    }
+}
+</script>
+
+</div>
