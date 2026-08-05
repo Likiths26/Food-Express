@@ -7,7 +7,7 @@ public class ServletInitializer extends SpringBootServletInitializer {
 
 	@Override
 	protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
-		return application.sources(FoodExpressApplication.class);
+		return application.sources(com.likith.FoodExpressApplication.class);
 	}
 
 }
