@@ -144,13 +144,52 @@ body {
 	text-decoration: none;
 	font-weight: bold;
 }
+	.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 18px 60px;
+	background: #ff6b35;
+	color: white;
+	position: relative;
+	z-index: 10;
+}
+
+.nav-links {
+	display: flex;
+	gap: 30px;
+	align-items: center;
+}
+
+.nav-item {
+	text-decoration: none;
+	color: white;
+	font-size: 16px;
+	position: relative;
+	cursor: pointer;
+}
+	.nav-item::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -6px;
+	width: 0%;
+	height: 2px;
+	background: white;
+	transition: 0.3s ease;
+}
+
+.nav-item:hover::after {
+	width: 100%;
+}
 </style>
 </head>
 
 <body>
 
-	<div class="page">
+	<div th:replace="/navigation :: mainNavbar"></div>
 
+	<div class="page">
 		<!-- CART NOT EMPTY -->
 		<div
 			th:if="${session.cartItems != null and !session.cartItems.isEmpty()}"
@@ -207,7 +246,7 @@ body {
 
 				</div>
 
-				
+
 				<div style="margin-top: 20px;">
 					<a
 						th:href="@{'/menu/' + ${#lists.toList(session.cartItems.keySet())[0].restauranId}}"

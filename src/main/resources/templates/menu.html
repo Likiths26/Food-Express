@@ -108,9 +108,10 @@ body {
 	cursor: pointer;
 	font-size: 14px;
 }
+
 .added-btn {
 	margin-top: 8px;
-	background:  #ff6f3c;
+	background: #ff6f3c;
 	border: none;
 	padding: 6px 16px;
 	color: #fff;
@@ -210,9 +211,8 @@ body {
 
 <body>
 
-		<!-- Navbar -->
-	<div th:replace="/navigation :: mainNavbar">
-	</div>
+	<!-- Navbar -->
+	<div th:replace="/navigation :: mainNavbar"></div>
 
 
 	<div class="container">
@@ -243,15 +243,14 @@ body {
 
 						<input type="hidden" name="itemId" th:value="${menu.itemsId}" />
 						<input type="hidden" name="restaurantId"
-							th:value="${restaurant.RestaurantId}" /> <input type="hidden"
-							name="action" value="add" />
+							th:value="${restaurant.RestaurantId}" />
+						<input type="hidden" name="action" value="add" />
 
-						
+
 						<button type="submit"
 							th:if="${session.cart == null or !session.cart.containsKey(menu.itemsId)}"
 							class="add-btn">Add To Cart</button>
 
-						
 						<a
 							th:if="${session.cart != null and session.cart.containsKey(menu.itemsId)}"
 							th:href="@{/cart}" class="added-btn"> Added To Cart </a>
@@ -266,7 +265,7 @@ body {
 		</div>
 
 	</div>
-	
+
 	<script>
 function toggleDropdown() {
     const dropdown = document.getElementById("profileDropdown");

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.likith.Reops.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,9 @@ public class RestaurentSevices {
 	
 	@Autowired
 	MenuRepository menuRepo;
+
+	@Autowired
+	UserRepo userRepo;
 
 	public List<Restaurant> getAll() {
 		List<Restaurant> restaurents = (List<Restaurant>)restRepo.findAll();

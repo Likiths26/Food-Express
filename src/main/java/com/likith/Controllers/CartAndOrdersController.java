@@ -1,5 +1,6 @@
 package com.likith.Controllers;
 
+import com.likith.Entity.Users;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -79,6 +80,15 @@ public class CartAndOrdersController {
 	    if (cart == null) {
 	        cart = new HashMap<>();
 	    }
+
+		Object user = session.getAttribute("loggedInUser");
+
+		if (user != null) {
+			model.addAttribute("isLoggedIn", true);
+			model.addAttribute("userName", ((Users) user).getName());
+		} else {
+			model.addAttribute("isLoggedIn", false);
+		}
 
 	    Map<Menu, Integer> cartItems = new LinkedHashMap<>();
 

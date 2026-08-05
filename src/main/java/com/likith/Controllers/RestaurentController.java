@@ -2,6 +2,7 @@ package com.likith.Controllers;
 
 import java.util.List;
 
+import com.likith.Entity.Users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,7 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.likith.Entity.Menu;
 import com.likith.Entity.Restaurant;
-import com.likith.Entity.User;
+import com.likith.Entity.Users;
 import com.likith.Services.RestaurentSevices;
 
 import jakarta.servlet.http.HttpSession;
@@ -32,7 +33,7 @@ public class RestaurentController {
 
         if (user != null) {
             model.addAttribute("isLoggedIn", true);
-            model.addAttribute("userName", ((User) user).getName());
+            model.addAttribute("userName", ((Users) user).getName());
         } else {
             model.addAttribute("isLoggedIn", false);
         }
@@ -53,7 +54,7 @@ public class RestaurentController {
 
         if (user != null) {
             model.addAttribute("isLoggedIn", true);
-            model.addAttribute("userName", ((User) user).getName());
+            model.addAttribute("userName", ((Users) user).getName());
         } else {
             model.addAttribute("isLoggedIn", false);
         }

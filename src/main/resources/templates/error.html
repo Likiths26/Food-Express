@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Something Went Wrong</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#87CEFA;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+
+            background:white;
+            width:650px;
+            border-radius:18px;
+            padding:30px;
+            text-align:center;
+
+            box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+        }
+
+        .error-image{
+
+            width:100%;
+            animation:float 3s ease-in-out infinite;
+
+        }
+
+        h2{
+
+            margin-top:5px;
+            color:#2d2d2d;
+            font-size:32px;
+
+        }
+
+        a{
+
+            display:inline-block;
+            margin-top:30px;
+
+            text-decoration:none;
+
+            background:#ff6f3c;
+            color:white;
+
+            padding:12px 30px;
+
+            border-radius:30px;
+
+            transition:.3s;
+
+            font-size:17px;
+
+        }
+
+        a:hover{
+
+            background:#1679c5;
+            transform:scale(1.05);
+
+        }
+
+
+        @keyframes float{
+
+            0%{
+                transform:translateY(0px);
+            }
+
+            50%{
+                transform:translateY(-18px);
+            }
+
+            100%{
+                transform:translateY(0px);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!--    <h2>Oops! Something went wrong</h2>-->
+
+    <img th:src="@{./error.png}" class="error-image" alt="Error">
+
+
+<!--    <p>-->
+<!--        We encountered an unexpected error while processing your request.-->
+<!--        <br><br>-->
+<!--        Our team has been notified and is working to resolve the issue.-->
+<!--        Please try again after some time.-->
+<!--    </p>-->
+
+    <a th:href="@{/home}">Go Back Home</a>
+
+</div>
+
+</body>
+</html>

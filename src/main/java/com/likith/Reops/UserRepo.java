@@ -1,12 +1,13 @@
 package com.likith.Reops;
 
+import com.likith.Entity.Users;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Component;
 
-import com.likith.Entity.User;
+import com.likith.Entity.Users;
 
 @Component
-public interface UserRepo extends CrudRepository<User, String>{
+public interface UserRepo extends CrudRepository<Users, String>{
 	
-	User findByEmail(String email);
+	Users findByEmail(String email);
 }

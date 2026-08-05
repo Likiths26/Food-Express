@@ -1,129 +1,129 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Food App Sign Up</title>
 
 <style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #ff6f3c, #ff9a3c);
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .container {
-        width: 900px;
-        height: 560px;
-        background: #fff;
-        border-radius: 16px;
-        display: flex;
-        overflow: hidden;
-        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-
-    /* Left side */
-    .left {
-        width: 50%;
-        background: #ff6f3c;
-        color: white;
-        padding: 40px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .left h1 {
-        font-size: 32px;
-        margin-bottom: 10px;
-    }
-
-    .left p {
-        font-size: 15px;
-        line-height: 1.6;
-        opacity: 0.95;
-    }
-
-    .food-icon {
-        font-size: 60px;
-        margin-bottom: 20px;
-    }
-
-    /* Right side */
-    .right {
-    width: 50%;
-    padding: 40px;
-    padding-bottom: 60px; /* add this */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+body {
+	margin: 0;
+	font-family: Arial, sans-serif;
+	background: linear-gradient(135deg, #ff6f3c, #ff9a3c);
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
-    .right h2 {
-        margin-bottom: 25px;
-        color: #000;
-    }
+.container {
+	width: 900px;
+	height: 560px;
+	background: #fff;
+	border-radius: 16px;
+	display: flex;
+	overflow: hidden;
+	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
 
-    label {
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 5px;
-        display: block;
-    }
+/* Left side */
+.left {
+	width: 50%;
+	background: #ff6f3c;
+	color: white;
+	padding: 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
 
-    input {
-        width: 100%;
-        padding: 12px;
-        margin-bottom: 16px;
-        border-radius: 8px;
-        border: 1px solid #808080;
-        font-size: 14px;
-    }
+.left h1 {
+	font-size: 32px;
+	margin-bottom: 10px;
+}
 
-    input:focus {
-        outline: none;
-        border-color: #ff6f3c;
-    }
+.left p {
+	font-size: 15px;
+	line-height: 1.6;
+	opacity: 0.95;
+}
 
-    .signup-btn {
-        background: #ff6f3c;
-        color: white;
-        border: none;
-        padding: 12px;
-        border-radius: 8px;
-        font-size: 15px;
-        cursor: pointer;
-        margin-top: 10px;
-    }
+.food-icon {
+	font-size: 60px;
+	margin-bottom: 20px;
+}
 
-    .signup-btn:hover {
-        background: #e85f30;
-    }
+/* Right side */
+.right {
+	width: 50%;
+	padding: 40px;
+	padding-bottom: 60px; /* add this */
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
 
-    .error {
-        color: red;
-        font-size: 13px;
-        margin-bottom: 10px;
-        display: none;
-    }
+.right h2 {
+	margin-bottom: 25px;
+	color: #000;
+}
 
-    .links {
-        margin-top: 20px;
-        /* margin-bottom:20px; */
-        text-align: center;
-        font-size: 14px;
-    }
+label {
+	font-size: 14px;
+	font-weight: 600;
+	margin-bottom: 5px;
+	display: block;
+}
 
-    .links a {
-        color: #ff6f3c;
-        text-decoration: none;
-        font-weight: 600;
-        
-    }
+input {
+	width: 100%;
+	padding: 12px;
+	margin-bottom: 16px;
+	border-radius: 8px;
+	border: 1px solid #808080;
+	font-size: 14px;
+}
+
+input:focus {
+	outline: none;
+	border-color: #ff6f3c;
+}
+
+.signup-btn {
+	background: #ff6f3c;
+	color: white;
+	border: none;
+	padding: 12px;
+	border-radius: 8px;
+	font-size: 15px;
+	cursor: pointer;
+	margin-top: 10px;
+}
+
+.signup-btn:hover {
+	background: #e85f30;
+}
+
+.error {
+	color: red;
+	font-size: 13px;
+	margin-bottom: 10px;
+	display: none;
+}
+
+.links {
+	margin-top: 20px;
+	/* margin-bottom:20px; */
+	text-align: center;
+	font-size: 14px;
+}
+
+.links a {
+	color: #ff6f3c;
+	text-decoration: none;
+	font-weight: 600;
+}
 </style>
 
 <script>
@@ -146,56 +146,46 @@
 </head>
 <body>
 
-<div class="container">
+	<div class="container">
 
-    
-    <div class="left">
-        <div class="food-icon">🥗</div>
-        <h1>FoodExpress</h1>
-        <p>
-            Create an account to explore restaurants,
-            track your orders, and enjoy fast delivery.
-        </p>
-    </div>
 
-    
-    <div class="right">
-        <form action="signup" method="post" onsubmit="return validatePasswords();">
+		<div class="left">
+			<div class="food-icon">🥗</div>
+			<h1>FoodExpress</h1>
+			<p>Create an account to explore restaurants, track your orders,
+				and enjoy fast delivery.</p>
+		</div>
 
-            <h2>Create Account</h2>
 
-            <label>Name</label>
-            <input type="text" name="name" placeholder="Enter the full name" required>
+		<div class="right">
+			<form action="signup" method="post"
+				onsubmit="return validatePasswords();">
 
-            <label>Email</label>
-            <input type="email" name="email" placeholder="Email Id" required>
+				<h2>Create Account</h2>
 
-            <label>Phone Number</label>
-            <input type="tel" name="PhoneNo" placeholder="Phone number" required>
+				<label>Name</label> <input type="text" name="name"
+					placeholder="Enter the full name" required> <label>Email</label>
+				<input type="email" name="email" placeholder="Email Id" required>
 
-            <label>Password</label>
-            <input type="password" id="password" name="password" placeholder="Enter the strong password" required>
+				<label>Phone Number</label> <input type="tel" name="PhoneNo"
+					placeholder="Phone number" required> <label>Password</label>
+				<input type="password" id="password" name="password"
+					placeholder="Enter the strong password" required> <label>Confirm
+					Password</label> <input type="password" id="confirm_password"
+					name="confirm_password" placeholder="Enter same as in password"
+					required>
 
-            <label>Confirm Password</label>
-            <input type="password"
-                   id="confirm_password"
-                   name="confirm_password"
-                   placeholder="Enter same as in password"
-                   required>
+				<div id="error" class="error"></div>
 
-            <div id="error" class="error"></div>
+				<button class="signup-btn" type="submit">Sign Up</button>
 
-            <button class="signup-btn" type="submit">Sign Up</button>
+				<div class="links">
+					Already have an account? <a href="userlogin">Login</a>
+				</div>
+			</form>
+		</div>
 
-            <div class="links">
-                Already have an account?
-                <a href="userlogin">Login</a>
-            </div>
-        </form>
-    </div>
-
-</div>
+	</div>
 
 </body>
 </html>
- 

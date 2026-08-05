@@ -1,188 +1,204 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Payment</title>
-    <meta charset="UTF-8">
+<title>Payment</title>
+<meta charset="UTF-8">
 
-    <style>
-        body { margin:0; font-family:Arial; background:#f5f5f5; }
-        .container { max-width:900px; margin:40px auto; display:flex; gap:20px; }
-        .left,.right { background:#fff; padding:20px; border-radius:8px; }
-        .left { flex:2; }
-        .right { flex:1; height:fit-content; }
-        h2 { margin-bottom:15px; }
+<style>
+body {
+	margin: 0;
+	font-family: Arial;
+	background: #f5f5f5;
+}
 
-        .address-box {
-            border:1px solid #ddd;
-            padding:15px;
-            border-radius:6px;
-            margin-bottom:15px;
-        }
+.container {
+	max-width: 900px;
+	margin: 40px auto;
+	display: flex;
+	gap: 20px;
+}
 
-        .payment-option {
-            border:1px solid #ddd;
-            padding:15px;
-            border-radius:6px;
-            margin-bottom:12px;
-            display:flex;
-            gap:10px;
-            align-items:center;
-        }
+.left, .right {
+	background: #fff;
+	padding: 20px;
+	border-radius: 8px;
+}
 
-        .disabled { opacity:0.5; pointer-events:none; }
+.left {
+	flex: 2;
+}
 
-        .bill-row {
-            display:flex;
-            justify-content:space-between;
-            margin-bottom:10px;
-        }
+.right {
+	flex: 1;
+	height: fit-content;
+}
 
-        .total {
-            font-weight:bold;
-            font-size:18px;
-            border-top:1px solid #ddd;
-            padding-top:10px;
-        }
+h2 {
+	margin-bottom: 15px;
+}
 
-        .place-order-btn {
-            width:100%;
-            padding:14px;
-            background:#fc8019;
-            color:white;
-            border:none;
-            border-radius:6px;
-            font-size:16px;
-            cursor:pointer;
-            margin-top:15px;
-        }
-    </style>
+.address-box {
+	border: 1px solid #ddd;
+	padding: 15px;
+	border-radius: 6px;
+	margin-bottom: 15px;
+}
+
+.payment-option {
+	border: 1px solid #ddd;
+	padding: 15px;
+	border-radius: 6px;
+	margin-bottom: 12px;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.bill-row {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.total {
+	font-weight: bold;
+	font-size: 18px;
+	border-top: 1px solid #ddd;
+	padding-top: 10px;
+}
+
+.place-order-btn {
+	width: 100%;
+	padding: 14px;
+	background: #fc8019;
+	color: white;
+	border: none;
+	border-radius: 6px;
+	font-size: 16px;
+	cursor: pointer;
+	margin-top: 15px;
+}
+</style>
 </head>
 
 <body>
 
-<form action="confirm" method="post">
+	<form action="confirm" method="post">
 
-<div class="container">
+		<div class="container">
 
-    <!-- LEFT SECTION -->
-    <div class="left">
+			<!-- LEFT SECTION -->
+			<div class="left">
 
-        <!-- PAYMENT -->
-        <h2>Payment Method</h2>
+				<!-- PAYMENT -->
+				<h2>Payment Method</h2>
 
-        <div class="payment-option">
-            <input type="radio" name="payment" value="Cash on Delivery" checked>
-            <label>Cash on Delivery</label>
-        </div>
+				<div class="payment-option">
+					<input type="radio" name="payment" value="Cash on Delivery" checked>
+					<label>Cash on Delivery</label>
+				</div>
 
-        <div class="payment-option disabled">
-            <input type="radio">
-            <label>UPI (Disabled)</label>
-        </div>
+				<div class="payment-option disabled">
+					<input type="radio"> <label>UPI (Disabled)</label>
+				</div>
 
-        <div class="payment-option disabled">
-            <input type="radio">
-            <label>Net Banking (Disabled)</label>
-        </div>
+				<div class="payment-option disabled">
+					<input type="radio"> <label>Net Banking (Disabled)</label>
+				</div>
 
-        <div class="payment-option disabled">
-            <input type="radio">
-            <label>Debit / Credit Card (Disabled)</label>
-        </div>
+				<div class="payment-option disabled">
+					<input type="radio"> <label>Debit / Credit Card
+						(Disabled)</label>
+				</div>
 
-        <!-- ADDRESS -->
-        <h2>Delivery Address</h2>
+				<!-- ADDRESS -->
+				<h2>Delivery Address</h2>
 
-        <div th:if="${session.addressList != null and !session.addressList.isEmpty()}">
+				<div
+					th:if="${session.addressList != null and !session.addressList.isEmpty()}">
 
-            <div th:each="address : ${session.addressList}"
-                 class="address-box">
+					<div th:each="address : ${session.addressList}" class="address-box">
 
-                <label style="display:flex; gap:10px; cursor:pointer;">
+						<label style="display: flex; gap: 10px; cursor: pointer;">
 
-                    <input type="radio"
-                           name="addressId"
-                           th:value="${address.addId}"
-                           required>
+							<input type="radio" name="addressId" th:value="${address.addId}"
+							required>
 
-                    <div>
-                        <p><strong th:text="${address.name}"></strong></p>
-                        <p th:text="${address.building + ', ' + address.address}"></p>
-                        <p th:text="${address.city + ' - ' + address.pincode}"></p>
-                        <p th:text="'Phone: ' + ${address.phoneNumber}"></p>
-                    </div>
+							<div>
+								<p>
+									<strong th:text="${address.name}"></strong>
+								</p>
+								<p th:text="${address.building + ', ' + address.address}"></p>
+								<p th:text="${address.city + ' - ' + address.pincode}"></p>
+								<p th:text="'Phone: ' + ${address.phoneNumber}"></p>
+							</div>
 
-                </label>
+						</label>
 
-            </div>
+					</div>
 
-        </div>
+				</div>
 
-        <a th:href="@{/addrescall}" style="color:#fc8019; font-weight:bold; text-decoration: none">
-            + Add New Address
-        </a>
+				<a th:href="@{/addrescall}"
+					style="color: #fc8019; font-weight: bold; text-decoration: none">
+					+ Add New Address </a>
 
-    </div>
+			</div>
 
 
-    <!-- RIGHT SECTION -->
-    <div class="right">
+			<!-- RIGHT SECTION -->
+			<div class="right">
 
-        <h2>Bill Summary</h2>
+				<h2>Bill Summary</h2>
 
-        <div th:if="${session.bill != null}">
+				<div th:if="${session.bill != null}">
 
-            <div class="bill-row">
-                <span>Item Total</span>
-                <span th:text="'₹' + ${#numbers.formatDecimal(session.bill.itemTotal,1,2)}"></span>
-            </div>
+					<div class="bill-row">
+						<span>Item Total</span> <span
+							th:text="'₹' + ${#numbers.formatDecimal(session.bill.itemTotal,1,2)}"></span>
+					</div>
 
-            <div class="bill-row">
-                <span>Delivery Fee</span>
-                <span>
-                    <span th:if="${session.bill.deliveryFee == 0}">
-                        <del>₹40</del>
-                        <strong style="color:green;">FREE</strong>
-                    </span>
-                    <span th:if="${session.bill.deliveryFee != 0}"
-                          th:text="'₹' + ${session.bill.deliveryFee}">
-                    </span>
-                </span>
-            </div>
+					<div class="bill-row">
+						<span>Delivery Fee</span> <span> <span
+							th:if="${session.bill.deliveryFee == 0}"> <del>₹40</del> <strong
+								style="color: green;">FREE</strong>
+						</span> <span th:if="${session.bill.deliveryFee != 0}"
+							th:text="'₹' + ${session.bill.deliveryFee}"> </span>
+						</span>
+					</div>
 
-            <div class="bill-row">
-                <span>Platform Fee</span>
-                <span>
-                    <span th:if="${session.bill.platformFee == 0}">
-                        <del>₹6</del>
-                        <strong style="color:green;">FREE</strong>
-                    </span>
-                    <span th:if="${session.bill.platformFee != 0}"
-                          th:text="'₹' + ${session.bill.platformFee}">
-                    </span>
-                </span>
-            </div>
+					<div class="bill-row">
+						<span>Platform Fee</span> <span> <span
+							th:if="${session.bill.platformFee == 0}"> <del>₹6</del> <strong
+								style="color: green;">FREE</strong>
+						</span> <span th:if="${session.bill.platformFee != 0}"
+							th:text="'₹' + ${session.bill.platformFee}"> </span>
+						</span>
+					</div>
 
-            <div class="bill-row">
-                <span>Taxes</span>
-                <span th:text="'₹' + ${#numbers.formatDecimal(session.bill.gstTotal,1,2)}"></span>
-            </div>
+					<div class="bill-row">
+						<span>Taxes</span> <span
+							th:text="'₹' + ${#numbers.formatDecimal(session.bill.gstTotal,1,2)}"></span>
+					</div>
 
-            <div class="bill-row total">
-                <span>Total Payable</span>
-                <span th:text="'₹' + ${#numbers.formatDecimal(session.bill.toPay,1,2)}"></span>
-            </div>
+					<div class="bill-row total">
+						<span>Total Payable</span> <span
+							th:text="'₹' + ${#numbers.formatDecimal(session.bill.toPay,1,2)}"></span>
+					</div>
 
-        </div>
+				</div>
 
-        <button type="submit" class="place-order-btn">
-            Place Order
-        </button>
+				<button type="submit" class="place-order-btn">Place Order</button>
 
-    </div>
+			</div>
 
-</div>
-</form>
+		</div>
+	</form>
 
 </body>
 </html>

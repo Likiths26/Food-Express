@@ -109,6 +109,7 @@ public class CheckOutController {
 	    session.removeAttribute("cartItems");
 	    session.removeAttribute("restaurantId");
 	    session.removeAttribute("bill");
+		session.removeAttribute("commingFrom");
 
 	    return "confirmation";
 	}

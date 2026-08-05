@@ -2,6 +2,7 @@ package com.likith.Controllers;
 
 import java.util.List;
 
+import com.likith.Entity.Users;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.likith.Entity.Address;
 import com.likith.Entity.Restaurant;
-import com.likith.Entity.User;
+import com.likith.Entity.Users;
 import com.likith.Services.RestaurentSevices;
 import com.likith.Services.UserService;
 
@@ -31,7 +32,7 @@ public class UserController {
 	RestaurentSevices restService;
 	
 	@GetMapping("user")
-	public List<User> getAll() {
+	public List<Users> getAll() {
 		return userService.getAllUser();
 	}
 	
@@ -50,7 +51,7 @@ public class UserController {
 
 	        if (user != null) {
 	            model.addAttribute("isLoggedIn", true);
-	            model.addAttribute("userName", ((User) user).getName());
+	            model.addAttribute("userName", ((Users) user).getName());
 	        } else {
 	            model.addAttribute("isLoggedIn", false);
 	        }
@@ -82,11 +83,11 @@ public class UserController {
 			
 			if(b) {
 				session.setAttribute("Logedemail", email);
-				User user=userService.getUser(email);
+				Users user=userService.getUser(email);
+				session.setAttribute("loggedInUser", user);
 				if(commingFrom!=null) {
 					return "redirect:/checkinfo";
 				}
-				session.setAttribute("loggedInUser", user);
 				return "redirect:/home";
 			}else {
 				model.addAttribute("error", "Invalid Email or Password");
@@ -113,7 +114,7 @@ public class UserController {
 			HttpSession session,Model model ) {
 		
 		
-		String user=(String)session.getAttribute("Logedemail");
+		String user=(String) session.getAttribute("Logedemail");
 		
 		Address addres = userService.putAddress(user, name,phoneNumber,building,
 				address, city,pincode,landmark);
@@ -136,7 +137,7 @@ public class UserController {
 	}
 	
 	@PostMapping("signup")
-	public String newUser(@ModelAttribute User user,Model model,HttpSession session) {
+	public String newUser(@ModelAttribute Users user,Model model,HttpSession session) {
 		
 		String email=user.getEmail();
 		System.out.println(user.getPhoneNo());
@@ -146,9 +147,14 @@ public class UserController {
 			return "login";
 		}
 		
-		String userEmail = userService.setNewUser(user);
-		
-		session.setAttribute("Logedemail", userEmail);
+		String userEmial = userService.setNewUser(user);
+
+		session.setAttribute("Logedemail", userEmial);
+
+		session.setAttribute("Logedemail", email);
+		Users users=userService.getUser(email);
+		session.setAttribute("loggedInUser", users);
+
 		return "redirect:/addrescall";
 	}
 	
@@ -173,5 +179,17 @@ public class UserController {
 		        return "forget";
 		    }
 	}
-	
+
+//	@GetMapping("/test")
+//	public String test() {
+//		String s = null;
+//		s.length();   // Throws NullPointerException
+//		return "home";
+//	}
+
+	@GetMapping("/logout")
+	public String logout(HttpSession session) {
+		session.invalidate();
+		return "redirect:/home";
+	}
 }

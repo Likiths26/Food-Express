@@ -1,15 +1,17 @@
 package com.likith.Services;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import com.likith.Entity.Users;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 
 import com.likith.Entity.Address;
-import com.likith.Entity.User;
+import com.likith.Entity.Users;
 import com.likith.Reops.AddressRepo;
 import com.likith.Reops.UserRepo;
 
@@ -22,20 +24,20 @@ public class UserService {
 	@Autowired
 	AddressRepo addressRepo;
 	
-	public List<User> getAllUser() {
-		 List<User> allUsers=(List<User>)userRepo.findAll();
+	public List<Users> getAllUser() {
+		 List<Users> allUsers=(List<Users>)userRepo.findAll();
 		 
 		 return allUsers;
 	}
 
-	public User getByEmail(String userId) {
-		User byEmail = userRepo.findByEmail(userId);
+	public Users getByEmail(String userId) {
+		Users byEmail = userRepo.findByEmail(userId);
 		
 		return byEmail;
 	}
 	public boolean chceckLogin(String email,String password) {
 		
-		User user=getByEmail(email);
+		Users user=getByEmail(email);
 		if(user!=null) {
 			if(user.getEmail().equals(email)&& user.getPassword().equals(password)) {
 			return true;
@@ -73,7 +75,7 @@ public class UserService {
 
 	public Boolean isRegister(String email) {
 		
-		User byEmail = userRepo.findByEmail(email);
+		Users byEmail = userRepo.findByEmail(email);
 		if(byEmail==null) {
 			return false;
 		}else {
@@ -82,15 +84,16 @@ public class UserService {
 		
 	}
 
-	public String setNewUser(User user) {
+	public String setNewUser(Users user) {
 		
-		User save = userRepo.save(user);
+		Users save = userRepo.save(user);
+
 		return user.getEmail();
 		
 	}
 
 	public boolean updatePassword(String email, String password) {
-	        User user = userRepo.findByEmail(email);
+	        Users user = userRepo.findByEmail(email);
 
 	        if (user != null) {
 	            user.setPassword(password);
@@ -101,13 +104,13 @@ public class UserService {
 	        return false;
 	}
 
-	public User getUser(String email) {
+	public Users getUser(String email) {
 		
-		User user = userRepo.findByEmail(email);
+		Users user = userRepo.findByEmail(email);
 		
 		return user;
 	}
 
-	
-	
+
+
 }
