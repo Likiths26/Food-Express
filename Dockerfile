@@ -1,11 +1,11 @@
-# Build stage
-FROM maven:3.9-eclipse-temurin-17 AS build
+# Build stage (Using Maven 3.9 with Java 21)
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY . .
 RUN mvn clean package -DskipTests
 
-# Run stage
-FROM eclipse-temurin:17-jre
+# Run stage (Using Java 21 runtime)
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
