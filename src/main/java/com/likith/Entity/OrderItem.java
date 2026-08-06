@@ -23,12 +23,12 @@ public class OrderItem {
 	
 	 @ManyToOne
 	 @JoinColumn(name = "menu_id")
-	private Menu menu;
+	private com.likith.Entity.Menu menu;
 	
-	public Menu getMenu() {
+	public com.likith.Entity.Menu getMenu() {
 		return menu;
 	}
-	public void setMenuItem(Menu menu) {
+	public void setMenuItem(com.likith.Entity.Menu menu) {
 		this.menu = menu;
 	}
 	public int getOrderItemId() {
