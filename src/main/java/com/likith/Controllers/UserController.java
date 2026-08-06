@@ -133,7 +133,7 @@ public class UserController {
 	
 	@GetMapping("signup")
 	public String signUp() {
-		return "/signup";
+		return "signup";
 	}
 	
 	@PostMapping("signup")
